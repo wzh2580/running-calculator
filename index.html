@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>跑步换算</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+      background: #f2f4f7;
+      color: #111827;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .card {
+      margin-bottom: 12px;
+      padding: 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+    }
+
+    .card:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .label {
+      margin-bottom: 10px;
+      color: #6b7280;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row + .row {
+      margin-top: 10px;
+    }
+
+    .input {
+      flex: 1 1 0;
+      min-width: 0;
+      width: 100%;
+      padding: 12px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      outline: none;
+      background: #f9fafb;
+      color: #111827;
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .input:focus {
+      border-color: #111827;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+
+    .big {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .unit-mid {
+      flex: 0 0 36px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .unit-end {
+      flex: 0 0 56px;
+      text-align: right;
+      color: #6b7280;
+      font-size: 12px;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hint {
+      margin: 14px 0 0;
+      color: #9ca3af;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>跑步换算</h1>
+
+    <section class="card">
+      <div class="label">速度 / 配速</div>
+      <div class="row">
+        <input
+          id="speed"
+          class="input big"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="0.01"
+          autocomplete="off"
+          placeholder="10.00"
+          aria-label="时速，公里每小时"
+        >
+        <span class="unit-end">km/h</span>
+      </div>
+      <div class="row">
+        <input
+          id="min"
+          class="input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="分"
+          aria-label="配速分钟"
+        >
+        <span class="unit-mid">分</span>
+        <input
+          id="sec"
+          class="input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="秒"
+          aria-label="配速秒数"
+        >
+        <span class="unit-end">秒</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label">步频 / 步幅</div>
+      <div class="row">
+        <input
+          id="cadence"
+          class="input"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="0.1"
+          autocomplete="off"
+          placeholder="180.0"
+          aria-label="步频，步每分钟"
+        >
+        <span class="unit-end">步/分</span>
+      </div>
+      <div class="row">
+        <input
+          id="stride"
+          class="input"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="0.001"
+          autocomplete="off"
+          placeholder="0.926"
+          aria-label="步幅，米每步"
+        >
+        <span class="unit-end">米/步</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label">总里程 / 用时</div>
+      <div class="row">
+        <input
+          id="distance"
+          class="input"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="0.01"
+          autocomplete="off"
+          placeholder="5.00"
+          aria-label="总里程，公里"
+        >
+        <span class="unit-end">km</span>
+      </div>
+      <div class="row">
+        <input
+          id="time"
+          class="input"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="0.01"
+          autocomplete="off"
+          placeholder="30.00"
+          aria-label="用时，分钟"
+        >
+        <span class="unit-end">分钟</span>
+      </div>
+      <div class="row">
+        <input
+          id="hour"
+          class="input"
+          type="number"
+          inputmode="numeric"
+          min="0"
+          step="1"
+          autocomplete="off"
+          placeholder="时"
+          aria-label="用时，小时"
+        >
+        <span class="unit-mid">小时</span>
+        <input
+          id="minpart"
+          class="input"
+          type="number"
+          inputmode="numeric"
+          min="0"
+          step="1"
+          autocomplete="off"
+          placeholder="分"
+          aria-label="用时，分钟部分"
+        >
+        <span class="unit-end">分</span>
+      </div>
+    </section>
+
+    <p class="hint">
+      速度（km/h）= 步频 × 步幅 × 0.06<br>
+      修改速度/配速：里程不变，更新用时<br>
+      修改用时：速度不变，更新里程<br>
+      修改里程：速度不变，更新用时
+    </p>
+  </main>
+
+  <script>
+    const speedEl = document.getElementById('speed');
+    const minEl = document.getElementById('min');
+    const secEl = document.getElementById('sec');
+    const cadenceEl = document.getElementById('cadence');
+    const strideEl = document.getElementById('stride');
+    const distanceEl = document.getElementById('distance');
+    const timeEl = document.getElementById('time');
+    const hourEl = document.getElementById('hour');
+    const minPartEl = document.getElementById('minpart');
+
+    // 记录最近一次用户编辑的字段：'speed' | 'pace' | 'time' | 'distance'
+    let lastSource = 'speed';
+
+    function parseNum(el) {
+      const v = parseFloat(el.value);
+      return Number.isFinite(v) ? v : NaN;
+    }
+
+    function setPaceFields(v) {
+      if (!(v > 0)) {
+        minEl.value = '';
+        secEl.value = '';
+        return;
+      }
+
+      const totalSec = 3600 / v;
+      let mins = Math.floor(totalSec / 60);
+      let secs = Math.round(totalSec - mins * 60);
+
+      if (secs === 60) {
+        mins += 1;
+        secs = 0;
+      }
+
+      minEl.value = String(mins);
+      secEl.value = String(secs).padStart(2, '0');
+    }
+
+    function setStrideField(v) {
+      const c = parseNum(cadenceEl);
+      if (v > 0 && Number.isFinite(c) && c > 0) {
+        strideEl.value = (v / (0.06 * c)).toFixed(3);
+      } else {
+        strideEl.value = '';
+      }
+    }
+
+    function setTimeViews(t) {
+      if (!(t > 0)) {
+        timeEl.value = '';
+        hourEl.value = '';
+        minPartEl.value = '';
+        return;
+      }
+
+      timeEl.value = t.toFixed(2);
+
+      const totalMin = Math.round(t);
+      hourEl.value = String(Math.floor(totalMin / 60));
+      minPartEl.value = String(totalMin % 60).padStart(2, '0');
+    }
+
+    function clearSpeedFields() {
+      speedEl.value = '';
+      minEl.value = '';
+      secEl.value = '';
+      strideEl.value = '';
+    }
+
+    function getTimeFromHourMin() {
+      const h = parseFloat(hourEl.value) || 0;
+      const m = parseFloat(minPartEl.value) || 0;
+      const t = h * 60 + m;
+      return t > 0 ? t : NaN;
+    }
+
+    function getTimeMinutes() {
+      const t = parseNum(timeEl);
+      if (t > 0) return t;
+      return getTimeFromHourMin();
+    }
+
+    // 已知速度 v，更新配速和步幅
+    function applySpeedDerived(v) {
+      if (v > 0) {
+        setPaceFields(v);
+        setStrideField(v);
+      } else {
+        minEl.value = '';
+        secEl.value = '';
+        strideEl.value = '';
+      }
+    }
+
+    // 已知用时 t 和里程 D，保持速度 v 更新另一项
+    function syncTimeDistanceFromSpeed(v) {
+      if (!(v > 0)) {
+        setTimeViews(NaN);
+        distanceEl.value = '';
+        return;
+      }
+
+      if (lastSource === 'time') {
+        // 用户改的是用时：速度不变，更新里程
+        const t = getTimeMinutes();
+        if (t > 0) {
+          distanceEl.value = ((v * t) / 60).toFixed(2);
+        } else {
+          distanceEl.value = '';
+        }
+      } else if (lastSource === 'distance') {
+        // 用户改的是里程：速度不变，更新用时
+        const D = parseNum(distanceEl);
+        if (D > 0) {
+          setTimeViews((60 * D) / v);
+        } else {
+          setTimeViews(NaN);
+        }
+      } else {
+        // 速度/配速变化：里程不变，更新用时
+        const D = parseNum(distanceEl);
+        if (D > 0) {
+          setTimeViews((60 * D) / v);
+        } else {
+          setTimeViews(NaN);
+        }
+      }
+    }
+
+    // 速度输入
+    speedEl.addEventListener('input', () => {
+      lastSource = 'speed';
+      const v = parseNum(speedEl);
+      applySpeedDerived(v);
+      syncTimeDistanceFromSpeed(v);
+    });
+
+    // 配速输入
+    function onPaceInput() {
+      lastSource = 'pace';
+      const mins = parseFloat(minEl.value) || 0;
+      const secs = parseFloat(secEl.value) || 0;
+      const totalSec = mins * 60 + secs;
+
+      if (totalSec > 0) {
+        const v = 3600 / totalSec;
+        speedEl.value = v.toFixed(2);
+        setStrideField(v);
+        syncTimeDistanceFromSpeed(v);
+      } else {
+        speedEl.value = '';
+        strideEl.value = '';
+        setTimeViews(NaN);
+      }
+    }
+
+    minEl.addEventListener('input', onPaceInput);
+    secEl.addEventListener('input', onPaceInput);
+
+    // 步频输入
+    cadenceEl.addEventListener('input', () => {
+      const v = parseNum(speedEl);
+      const c = parseNum(cadenceEl);
+
+      if (v > 0 && c > 0) {
+        strideEl.value = (v / (0.06 * c)).toFixed(3);
+      } else {
+        strideEl.value = '';
+      }
+    });
+
+    // 步幅输入
+    strideEl.addEventListener('input', () => {
+      const v = parseNum(speedEl);
+      const l = parseNum(strideEl);
+
+      if (v > 0 && l > 0) {
+        cadenceEl.value = (v / (0.06 * l)).toFixed(1);
+      } else {
+        cadenceEl.value = '';
+      }
+    });
+
+    // 总里程输入
+    distanceEl.addEventListener('input', () => {
+      lastSource = 'distance';
+      const D = parseNum(distanceEl);
+      const v = parseNum(speedEl);
+
+      if (v > 0) {
+        if (D > 0) {
+          setTimeViews((60 * D) / v);
+        } else {
+          setTimeViews(NaN);
+        }
+      } else {
+        const t = getTimeMinutes();
+        if (D > 0 && t > 0) {
+          const nv = (60 * D) / t;
+          speedEl.value = nv.toFixed(2);
+          setPaceFields(nv);
+          setStrideField(nv);
+        }
+      }
+    });
+
+    // 用时（分钟数）输入
+    timeEl.addEventListener('input', () => {
+      lastSource = 'time';
+      const t = parseNum(timeEl);
+
+      if (t > 0) {
+        const totalMin = Math.round(t);
+        hourEl.value = String(Math.floor(totalMin / 60));
+        minPartEl.value = String(totalMin % 60).padStart(2, '0');
+
+        const v = parseNum(speedEl);
+        if (v > 0) {
+          distanceEl.value = ((v * t) / 60).toFixed(2);
+        } else {
+          const D = parseNum(distanceEl);
+          if (D > 0) {
+            const nv = (60 * D) / t;
+            speedEl.value = nv.toFixed(2);
+            setPaceFields(nv);
+            setStrideField(nv);
+          }
+        }
+      } else {
+        hourEl.value = '';
+        minPartEl.value = '';
+        distanceEl.value = '';
+      }
+    });
+
+    // 用时（小时 + 分）输入
+    function onHourMinInput() {
+      lastSource = 'time';
+      const t = getTimeFromHourMin();
+
+      if (t > 0) {
+        timeEl.value = t.toFixed(2);
+
+        const v = parseNum(speedEl);
+        if (v > 0) {
+          distanceEl.value = ((v * t) / 60).toFixed(2);
+        } else {
+          const D = parseNum(distanceEl);
+          if (D > 0) {
+            const nv = (60 * D) / t;
+            speedEl.value = nv.toFixed(2);
+            setPaceFields(nv);
+            setStrideField(nv);
+          }
+        }
+      } else {
+        timeEl.value = '';
+        distanceEl.value = '';
+      }
+    }
+
+    hourEl.addEventListener('input', onHourMinInput);
+    minPartEl.addEventListener('input', onHourMinInput);
+
+    // 失焦格式化
+    speedEl.addEventListener('blur', () => {
+      const v = parseNum(speedEl);
+      if (v > 0) speedEl.value = v.toFixed(2);
+    });
+
+    minEl.addEventListener('blur', () => {
+      const v = parseNum(speedEl);
+      if (v > 0) setPaceFields(v);
+    });
+
+    secEl.addEventListener('blur', () => {
+      const v = parseNum(speedEl);
+      if (v > 0) setPaceFields(v);
+    });
+
+    cadenceEl.addEventListener('blur', () => {
+      const c = parseNum(cadenceEl);
+      if (c > 0) cadenceEl.value = c.toFixed(1);
+    });
+
+    strideEl.addEventListener('blur', () => {
+      const l = parseNum(strideEl);
+      if (l > 0) strideEl.value = l.toFixed(3);
+    });
+
+    distanceEl.addEventListener('blur', () => {
+      const D = parseNum(distanceEl);
+      if (D > 0) distanceEl.value = D.toFixed(2);
+    });
+
+    timeEl.addEventListener('blur', () => {
+      const t = parseNum(timeEl);
+      if (t > 0) setTimeViews(t);
+    });
+
+    hourEl.addEventListener('blur', () => {
+      const h = parseFloat(hourEl.value);
+      if (Number.isFinite(h) && h >= 0) hourEl.value = String(Math.floor(h));
+    });
+
+    minPartEl.addEventListener('blur', () => {
+      const m = parseFloat(minPartEl.value);
+      if (Number.isFinite(m) && m >= 0) minPartEl.value = String(Math.round(m)).padStart(2, '0');
+    });
+
+    // 初始化：速度 10 km/h，步频 180，总里程 5 km → 用时 30 分钟
+    speedEl.value = '10.00';
+    cadenceEl.value = '180.0';
+    distanceEl.value = '5.00';
+
+    const v0 = 10;
+    setPaceFields(v0);
+    setStrideField(v0);
+    setTimeViews((60 * 5) / v0);
+    lastSource = 'speed';
+  </script>
+</body>
+</html>
